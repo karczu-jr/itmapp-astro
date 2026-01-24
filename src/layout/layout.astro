@@ -1,0 +1,42 @@
+---
+import '../styles/global.scss'
+
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2DH4CGEJXZ"></script>
+    <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-2DH4CGEJXZ');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="./img/favicon.svg" type="image/x-icon">
+    <meta http-equiv="Content-Security-Policy" content=" default-src 'self' https://ui-avatars.com https://api.iconify.design https://api.simplesvg.com https://api.unisvg.com https://aktywnybaner.rzetelnafirma.pl; script-src 'self' 'unsafe-inline' https://www.google-analytics.com https://www.googletagmanager.com http://aktywnybaner.rzetelnafirma.pl; worker-src 'self' 'unsafe-inline' https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://www.google-analytics.com https://www.googletagmanager.com https://fonts.googleapis.com; img-src 'self' data: https://cdn.sanity.io https://ui-avatars.com https://aktywnybaner.rzetelnafirma.pl https://www.google-analytics.com https://www.googletagmanager.com https://fonts.gstatic.com; script-src-elem 'self' 'unsafe-inline' https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com https://api.web3forms.com; font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; media-src 'self' https://cdn.sanity.io;; ">
+    <title>{title}</title>
+</head>
+<body>
+    <slot />
+</body>
+<script>
+    import '../scripts/main'
+    import '../scripts/loading'
+</script>
+</html>
